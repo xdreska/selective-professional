@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selective Professional — Салон в Алматы | Орбита-4, 11</title>
+    <meta name="description" content="Selective Professional в Алматы (микрорайон Орбита-4, 11). Форма, цвет, уход, эстетика рук и стоп, калькулятор стоимости и быстрая запись в WhatsApp.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='700'%3ESP%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-pure: #FFFFFF;
+            --bg-soft: #F7F6F3;
+            --text-dark: #141414;
+            --text-muted: #666666;
+            --border-light: #E5E4DF;
+            --header-h: 78px;
+            --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+            --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-h);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-pure);
+            color: var(--text-dark);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.88) contrast(1.02);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        /* Верхняя тонкая полоска прогресса */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: transparent;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .scroll-progress__bar {
+            width: 100%;
+            height: 100%;
+            background: var(--text-dark);
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform 0.12s linear;
+        }
+
+        .container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 36px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+        }
+
+        section[id] {
+            scroll-margin-top: var(--header-h);
+        }
+
+        .section-block {
+            padding: 124px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-block--soft {
+            background: var(--bg-soft);
+        }
+
+        @media (max-width: 768px) {
+            .section-block { padding: 76px 0; }
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .eyebrow::after {
+            content: "";
+            width: 36px;
+            height: 1px;
+            background: var(--border-light);
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 44px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 0 28px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            border-radius: 1px;
+            border: 1px solid var(--text-dark);
+            cursor: pointer;
+            transition: background-color 0.35s var(--ease-luxury), color 0.35s var(--ease-luxury), transform 0.35s var(--ease-luxury);
+        }
+
+        .btn--ghost {
+            background: transparent;
+            color: var(--text-dark);
+        }
+
+        .btn--ghost:hover {
+            background: var(--text-dark);
+            color: var(--bg-pure);
+        }
+
+        .btn--solid {
+            background: var(--text-dark);
+            color: var(--bg-pure);
+        }
+
+        .btn--solid:hover {
+            background: #2B2B2B;
+            transform: translateY(-1px);
+        }
+
+        /* Плавное появление */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s var(--ease-luxury), transform 0.7s var(--ease-luxury);
+            transition-delay: var(--delay, 0ms);
+        }
+
+        [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-h);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1200;
+            transition: box-shadow 0.35s var(--ease-luxury);
+        }
+
+        .header.is-scrolled {
+            box-shadow: 0 8px 30px rgba(20, 20, 20, 0.04);
+        }
+
+        .header__inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav__link {
+            position: relative;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 8px 0;
+            transition: color 0.3s var(--ease-luxury);
+        }
+
+        .nav__link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--text-dark);
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.38s var(--ease-luxury);
+        }
+
+        .nav__link:hover,
+        .nav__link.is-active {
+            color: var(--text-dark);
+        }
+
+        .nav__link.is-active::after,
+        .nav__link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left center;
+        }
+
+        .header__cta {
+            min-height: 40px;
+            padding: 0 18px;
+        }
+
+        .burger {
+            display: none;
+            width: 44px;
+            height: 44px;
+            background: transparent;
+            border: 1px solid var(--border-light);
+            border-radius: 1px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .burger span {
+            width: 18px;
+            height: 1px;
+            background: var(--text-dark);
+            transition: transform 0.35s var(--ease-luxury), opacity 0.25s ease;
+        }
+
+        @media (max-width: 1080px) {
+            .nav, .header__cta { display: none; }
+            .burger { display: flex; }
+
+            .nav.is-open {
+                display: flex;
+                position: fixed;
+                inset: var(--header-h) 0 0 0;
+                background: var(--bg-pure);
+                flex-direction: column;
+                justify-content: center;
+                gap: 28px;
+                padding: 32px;
+                z-index: 1190;
+            }
+
+            .nav.is-open .nav__link {
+                font-size: 16px;
+                letter-spacing: 0.18em;
+            }
+
+            .burger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+            .burger.is-open span:nth-child(2) { opacity: 0; }
+            .burger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: calc(100vh - var(--header-h));
+            margin-top: var(--header-h);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .hero__media {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero__media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.86) 48%, rgba(247, 246, 243, 0.55) 100%);
+        }
+
+        .hero__grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 48px;
+            align-items: end;
+            padding: 72px 0;
+            width: 100%;
+        }
+
+        .hero__title {
+            font-size: clamp(38px, 6vw, 72px);
+            font-weight: 400;
+            line-height: 1.04;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero__subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 540px;
+            margin-bottom: 36px;
+            font-weight: 300;
+        }
+
+        .hero__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 38px;
+        }
+
+        .tag-pill {
+            padding: 9px 16px;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border: 1px solid var(--border-light);
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--text-dark);
+        }
+
+        .hero__metric {
+            border-left: 1px solid var(--text-dark);
+            padding-left: 32px;
+            text-align: left;
+        }
+
+        .hero__metric-num {
+            display: block;
+            font-size: clamp(54px, 7vw, 88px);
+            font-weight: 300;
+            line-height: 0.95;
+        }
+
+        .hero__metric-label {
+            display: block;
+            margin-top: 12px;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 960px) {
+            .hero__grid { grid-template-columns: 1fr; align-items: start; }
+            .hero__metric { border-left: none; border-top: 1px solid var(--border-light); padding: 24px 0 0; }
+        }
+
+        /* About */
+        .about__grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about__copy p {
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .quote-box {
+            margin-top: 32px;
+            padding-left: 22px;
+            border-left: 1px solid var(--text-dark);
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-style: italic;
+            line-height: 1.35;
+        }
+
+        .frame {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: var(--bg-soft);
+        }
+
+        .frame--wide { aspect-ratio: 16 / 10; }
+        .frame--tall { aspect-ratio: 4 / 5; }
+        .frame--square { aspect-ratio: 1 / 1; }
+
+        .frame:hover img {
+            transform: scale(1.035);
+            transition: transform 0.7s var(--ease-luxury);
+        }
+
+        @media (max-width: 960px) {
+            .about__grid { grid-template-columns: 1fr; gap: 36px; }
+        }
+
+        /* Directions */
+        .directions__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .dir-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 0;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid var(--border-light);
+            text-align: left;
+            cursor: pointer;
+            transition: padding-left 0.35s var(--ease-luxury);
+        }
+
+        .dir-item:first-child { border-top: 1px solid var(--border-light); }
+
+        .dir-item__left {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+        }
+
+        .dir-item__num {
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            color: var(--text-muted);
+        }
+
+        .dir-item__name {
+            font-size: 17px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .dir-item__arrow {
+            font-size: 18px;
+            transition: transform 0.35s var(--ease-luxury);
+        }
+
+        .dir-item:hover .dir-item__arrow,
+        .dir-item.is-active .dir-item__arrow {
+            transform: translateX(6px);
+        }
+
+        .dir-item.is-active {
+            padding-left: 10px;
+            border-bottom-color: var(--text-dark);
+        }
+
+        .dir-item.is-active .dir-item__name { font-weight: 600; }
+
+        .preview-card {
+            border: 1px solid var(--border-light);
+            background: var(--bg-soft);
+        }
+
+        .preview-card__body {
+            padding: 28px 32px;
+            background: var(--bg-pure);
+            border-top: 1px solid var(--border-light);
+            transition: opacity 0.3s var(--ease-luxury);
+        }
+
+        .preview-card__body.is-swapping { opacity: 0.25; }
+
+        .preview-card__title {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 10px;
+        }
+
+        .preview-card__desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        @media (max-width: 960px) {
+            .directions__grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+
+        /* Service */
+        .service__grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .service__row {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .service__row:first-child { border-top: 1px solid var(--border-light); }
+
+        .service__row h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .service__row p {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .frame__caption {
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+            padding: 10px 16px;
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--border-light);
+        }
+
+        @media (max-width: 960px) {
+            .service__grid { grid-template-columns: 1fr; gap: 36px; }
+        }
+
+        /* Price & Calculator */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .tab-btn {
+            min-height: 44px;
+            padding: 0 22px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: transparent;
+            border: 1px solid var(--border-light);
+            border-radius: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s var(--ease-luxury), color 0.3s var(--ease-luxury), border-color 0.3s var(--ease-luxury);
+        }
+
+        .tab-btn.is-active {
+            background: var(--text-dark);
+            color: var(--bg-pure);
+            border-color: var(--text-dark);
+        }
+
+        .price-panel {
+            display: none;
+        }
+
+        .price-panel.is-active {
+            display: block;
+            animation: panelFade 0.4s var(--ease-luxury);
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .price-row {
+            display: grid;
+            grid-template-columns: 22px 1fr auto;
+            gap: 18px;
+            align-items: center;
+            padding: 20px 12px;
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+
+        .price-row:first-child { border-top: 1px solid var(--border-light); }
+        .price-row:hover { background: var(--bg-soft); }
+
+        .price-row input {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--text-dark);
+            border-radius: 1px;
+            background: var(--bg-pure);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .price-row input:checked {
+            background: var(--text-dark);
+        }
+
+        .price-row input:checked::after {
+            content: "✓";
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: var(--bg-pure);
+            font-size: 12px;
+        }
+
+        .price-row__title { font-size: 15px; }
+        .price-row__sum { font-size: 15px; font-weight: 600; white-space: nowrap; }
+
+        /* Works */
+        .works__top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 32px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .works__lead {
+            max-width: 520px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .work-showcase {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            border: 1px solid var(--border-light);
+            background: var(--bg-pure);
+            margin-bottom: 24px;
+        }
+
+        .work-showcase__body {
+            padding: 44px;
+            border-left: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .work-meta {
+            display: grid;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            font-size: 13px;
+        }
+
+        .work-meta div {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .work-meta span:first-child { color: var(--text-muted); }
+
+        .works__thumbs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .thumb-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px;
+            background: var(--bg-pure);
+            border: 1px solid var(--border-light);
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.3s var(--ease-luxury), background-color 0.3s var(--ease-luxury);
+        }
+
+        .thumb-card.is-active,
+        .thumb-card:hover {
+            border-color: var(--text-dark);
+            background: var(--bg-soft);
+        }
+
+        .thumb-card__img {
+            width: 68px;
+            height: 68px;
+            flex-shrink: 0;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+        }
+
+        @media (max-width: 960px) {
+            .work-showcase { grid-template-columns: 1fr; }
+            .work-showcase__body { border-left: 0; border-top: 1px solid var(--border-light); padding: 28px; }
+            .works__thumbs { grid-template-columns: 1fr; }
+        }
+
+        /* Care */
+        .care__grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .care__cards { display: grid; gap: 20px; }
+
+        .care-card {
+            padding: 32px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-pure);
+        }
+
+        .care-card__head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .care-card__dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-dark);
+        }
+
+        .care-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        @media (max-width: 960px) {
+            .care__grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+
+        /* Contacts */
+        .contacts__grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 48px;
+            align-items: stretch;
+        }
+
+        .contacts__card {
+            border: 1px solid var(--border-light);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .contacts__item { margin-bottom: 24px; }
+        .contacts__item:last-child { margin-bottom: 0; }
+
+        .contacts__label {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-light);
+        }
+
+        .map-box {
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-soft);
+        }
+
+        .map-box__frame {
+            flex: 1;
+            min-height: 360px;
+        }
+
+        .map-box__frame iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            border: 0;
+        }
+
+        .map-box__footer {
+            padding: 20px;
+            background: var(--bg-pure);
+            border-top: 1px solid var(--border-light);
+        }
+
+        @media (max-width: 960px) {
+            .contacts__grid { grid-template-columns: 1fr; }
+            .contacts__card { padding: 28px; }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--bg-pure);
+            padding: 48px 0;
+        }
+
+        .footer__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer__links {
+            display: flex;
+            gap: 24px;
+            font-size: 12px;
+            color: #B3B3B3;
+        }
+
+        /* Bottom Calculator Bar */
+        .calc-bar {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 140%);
+            width: min(1160px, calc(100% - 32px));
+            background: var(--text-dark);
+            color: var(--bg-pure);
+            padding: 18px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-radius: 1px;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+            z-index: 1300;
+            transition: transform 0.45s var(--ease-luxury);
+        }
+
+        .calc-bar.is-visible {
+            transform: translate(-50%, 0);
+        }
+
+        .calc-bar__stats {
+            display: flex;
+            gap: 32px;
+        }
+
+        .calc-bar__label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #A3A3A3;
+        }
+
+        .calc-bar__value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .calc-bar__actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn--wa {
+            background: #1FA855;
+            color: #FFFFFF;
+            border-color: #1FA855;
+        }
+
+        .btn--wa:hover { background: #198E47; }
+
+        .btn--muted {
+            border-color: #4A4A4A;
+            color: #D4D4D4;
+            background: transparent;
+        }
+
+        @media (max-width: 768px) {
+            .calc-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px;
+                bottom: 14px;
+            }
+            .calc-bar__stats { justify-content: space-between; }
+            .calc-bar__actions { flex-direction: column; }
+            .calc-bar__actions .btn { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scrollBar"></div>
+    </div>
+
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="#hero" class="brand">Selective Professional</a>
+
+            <nav class="nav" id="nav" aria-label="Навигация по странице">
+                <a href="#about" class="nav__link is-active">О салоне</a>
+                <a href="#directions" class="nav__link">Направления</a>
+                <a href="#service" class="nav__link">Сервис</a>
+                <a href="#price" class="nav__link">Прайс</a>
+                <a href="#works" class="nav__link">Работы</a>
+                <a href="#care" class="nav__link">Уход</a>
+                <a href="#contacts" class="nav__link">Контакты</a>
+            </nav>
+
+            <a href="#price" class="btn btn--ghost header__cta">Записаться</a>
+
+            <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="hero">
+            <div class="hero__media" aria-hidden="true">
+                <img src="./assets/facade.jpg" alt="Фасад Selective Professional в Алматы">
+            </div>
+
+            <div class="container hero__grid">
+                <div data-reveal>
+                    <span class="eyebrow">Алматы • Микрорайон Орбита-4, 11</span>
+                    <h1 class="hero__title">Форма, цвет<br>и чистый уход</h1>
+                    <p class="hero__subtitle">Пространство Selective Professional с выверенной геометрией, деликатными составами и расчётом визита в один клик.</p>
+                    <a href="#price" class="btn btn--solid">Рассчитать визит</a>
+                    <div class="hero__tags">
+                        <span class="tag-pill">• Точная геометрия</span>
+                        <span class="tag-pill">• Премиальная косметика</span>
+                        <span class="tag-pill">• Индивидуальный подход</span>
+                    </div>
+                </div>
+
+                <div class="hero__metric" data-reveal style="--delay: 140ms;">
+                    <span class="hero__metric-num">10+</span>
+                    <span class="hero__metric-label">лет практики и доверия</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 / О салоне -->
+        <section class="section-block" id="about">
+            <div class="container about__grid">
+                <div class="about__copy" data-reveal>
+                    <span class="eyebrow">01 / О салоне</span>
+                    <h2 class="section-title">Архитектура образа<br>без лишнего шума</h2>
+                    <p>Selective Professional работает с формой, плотностью и оттенком так, чтобы результат оставался аккуратным не только в день визита, но и через несколько недель.</p>
+                    <p>Мы подбираем технику под структуру волос, состояние кожи головы и ритм жизни гостя — без шаблонов и перегруженных решений.</p>
+                    <blockquote class="quote-box">«Сильная форма заметна сразу: она не требует сложных уловок, чтобы выглядеть дорого.»</blockquote>
+                </div>
+
+                <div class="frame frame--wide" data-reveal style="--delay: 120ms;">
+                    <img src="./assets/interior-hair.jpg" alt="Рабочее пространство мастеров Selective Professional">
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 / Направления -->
+        <section class="section-block section-block--soft" id="directions">
+            <div class="container">
+                <span class="eyebrow">02 / Направления</span>
+                <h2 class="section-title">Ключевые практики</h2>
+
+                <div class="directions__grid" data-reveal>
+                    <div role="tablist" aria-label="Направления салона">
+                        <button class="dir-item is-active" type="button" data-dir="0">
+                            <span class="dir-item__left"><span class="dir-item__num">01</span><span class="dir-item__name">Точные стрижки</span></span>
+                            <span class="dir-item__arrow">→</span>
+                        </button>
+                        <button class="dir-item" type="button" data-dir="1">
+                            <span class="dir-item__left"><span class="dir-item__num">02</span><span class="dir-item__name">Сложное окрашивание</span></span>
+                            <span class="dir-item__arrow">→</span>
+                        </button>
+                        <button class="dir-item" type="button" data-dir="2">
+                            <span class="dir-item__left"><span class="dir-item__num">03</span><span class="dir-item__name">Укладки и стайлинг</span></span>
+                            <span class="dir-item__arrow">→</span>
+                        </button>
+                        <button class="dir-item" type="button" data-dir="3">
+                            <span class="dir-item__left"><span class="dir-item__num">04</span><span class="dir-item__name">Восстановление ONcare</span></span>
+                            <span class="dir-item__arrow">→</span>
+                        </button>
+                        <button class="dir-item" type="button" data-dir="4">
+                            <span class="dir-item__left"><span class="dir-item__num">05</span><span class="dir-item__name">Эстетика рук и стоп</span></span>
+                            <span class="dir-item__arrow">→</span>
+                        </button>
+                    </div>
+
+                    <div class="preview-card">
+                        <div class="frame frame--tall">
+                            <img id="dirImg" src="./assets/work-1.jpg" alt="Точные стрижки">
+                        </div>
+                        <div class="preview-card__body" id="dirBody">
+                            <h3 class="preview-card__title" id="dirTitle">Точные стрижки</h3>
+                            <p class="preview-card__desc" id="dirDesc">Построение формы с учётом посадки головы и естественного падения прядей.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / Сервис -->
+        <section class="section-block" id="service">
+            <div class="container service__grid">
+                <div data-reveal>
+                    <span class="eyebrow">03 / Сервис</span>
+                    <h2 class="section-title">Стандарты визита</h2>
+
+                    <div class="service__row">
+                        <h3>01 / Подбор формы и оттенка</h3>
+                        <p>Диагностика полотна и точный расчёт состава до начала процедуры.</p>
+                    </div>
+                    <div class="service__row">
+                        <h3>02 / Профессиональные формулы</h3>
+                        <p>Линейки Selective Professional и ONcare для защиты цвета и эластичности.</p>
+                    </div>
+                    <div class="service__row">
+                        <h3>03 / Тихая эргономика</h3>
+                        <p>Стерильные инструменты, выверенный тайминг и спокойная атмосфера.</p>
+                    </div>
+                </div>
+
+                <div class="frame frame--tall" data-reveal style="--delay: 120ms;">
+                    <img src="./assets/products.jpg" alt="Линейка ухода Selective ONcare">
+                    <span class="frame__caption">Selective ONcare • Color Block</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 / Прайс и калькулятор -->
+        <section class="section-block section-block--soft" id="price">
+            <div class="container">
+                <span class="eyebrow">04 / Прайс и калькулятор</span>
+                <h2 class="section-title">Соберите визит</h2>
+
+                <div class="tabs" role="tablist">
+                    <button class="tab-btn is-active" type="button" data-tab="hair">Волосы и форма</button>
+                    <button class="tab-btn" type="button" data-tab="nails">Ногти и стопы</button>
+                    <button class="tab-btn" type="button" data-tab="brows">Брови и татуаж</button>
+                    <button class="tab-btn" type="button" data-tab="depil">Депиляция</button>
+                </div>
+
+                <div data-reveal>
+                    <div class="price-panel is-active" id="panel-hair">
+                        <label class="price-row" data-name="Стрижка" data-price="5000"><input type="checkbox"><span class="price-row__title">Стрижка</span><span class="price-row__sum">от 5 000 ₸</span></label>
+                        <label class="price-row" data-name="Детская стрижка" data-price="4000"><input type="checkbox"><span class="price-row__title">Детская стрижка</span><span class="price-row__sum">от 4 000 ₸</span></label>
+                        <label class="price-row" data-name="Укладка на браш" data-price="5000"><input type="checkbox"><span class="price-row__title">Укладка на браш</span><span class="price-row__sum">от 5 000 ₸</span></label>
+                        <label class="price-row" data-name="Локоны, выпрямление, прически" data-price="7000"><input type="checkbox"><span class="price-row__title">Локоны, выпрямление, прически</span><span class="price-row__sum">от 7 000 ₸</span></label>
+                        <label class="price-row" data-name="Окрашивание корней тон в тон" data-price="15000"><input type="checkbox"><span class="price-row__title">Окрашивание корней тон в тон</span><span class="price-row__sum">от 15 000 ₸</span></label>
+                        <label class="price-row" data-name="Окрашивание тон в тон" data-price="20000"><input type="checkbox"><span class="price-row__title">Окрашивание тон в тон</span><span class="price-row__sum">от 20 000 ₸</span></label>
+                        <label class="price-row" data-name="Сложное окрашивание, мелирование" data-price="25000"><input type="checkbox"><span class="price-row__title">Сложное окрашивание, мелирование</span><span class="price-row__sum">от 25 000 ₸</span></label>
+                        <label class="price-row" data-name="Биозавивка, химическая завивка" data-price="20000"><input type="checkbox"><span class="price-row__title">Биозавивка, химическая завивка</span><span class="price-row__sum">от 20 000 ₸</span></label>
+                    </div>
+
+                    <div class="price-panel" id="panel-nails">
+                        <label class="price-row" data-name="Маникюр классический" data-price="5000"><input type="checkbox"><span class="price-row__title">Маникюр классический</span><span class="price-row__sum">5 000 ₸</span></label>
+                        <label class="price-row" data-name="Маникюр (японский, пилочный, аппаратный, комби)" data-price="7000"><input type="checkbox"><span class="price-row__title">Маникюр (японский, пилочный, аппаратный, комби)</span><span class="price-row__sum">7 000 ₸</span></label>
+                        <label class="price-row" data-name="Снятие искусственных ногтей" data-price="2000"><input type="checkbox"><span class="price-row__title">Снятие искусственных ногтей</span><span class="price-row__sum">2 000 ₸</span></label>
+                        <label class="price-row" data-name="Обработка пальцев" data-price="7500"><input type="checkbox"><span class="price-row__title">Обработка пальцев</span><span class="price-row__sum">7 500 ₸</span></label>
+                        <label class="price-row" data-name="Обработка стоп" data-price="6000"><input type="checkbox"><span class="price-row__title">Обработка стоп</span><span class="price-row__sum">6 000 ₸</span></label>
+                        <label class="price-row" data-name="Удаление бородавок" data-price="3000"><input type="checkbox"><span class="price-row__title">Удаление бородавок</span><span class="price-row__sum">3 000 ₸</span></label>
+                    </div>
+
+                    <div class="price-panel" id="panel-brows">
+                        <label class="price-row" data-name="Коррекция бровей" data-price="3000"><input type="checkbox"><span class="price-row__title">Коррекция бровей</span><span class="price-row__sum">3 000 ₸</span></label>
+                        <label class="price-row" data-name="Окрашивание (краска / хна)" data-price="2000"><input type="checkbox"><span class="price-row__title">Окрашивание (краска / хна)</span><span class="price-row__sum">2 000 ₸</span></label>
+                        <label class="price-row" data-name="Татуаж бровей в технике напыления" data-price="25000"><input type="checkbox"><span class="price-row__title">Татуаж бровей в технике напыления</span><span class="price-row__sum">25 000 ₸</span></label>
+                        <label class="price-row" data-name="Татуаж губ" data-price="25000"><input type="checkbox"><span class="price-row__title">Татуаж губ</span><span class="price-row__sum">25 000 ₸</span></label>
+                        <label class="price-row" data-name="Татуаж межресничка" data-price="20000"><input type="checkbox"><span class="price-row__title">Татуаж межресничка</span><span class="price-row__sum">20 000 ₸</span></label>
+                    </div>
+
+                    <div class="price-panel" id="panel-depil">
+                        <label class="price-row" data-name="Бикини" data-price="5000"><input type="checkbox"><span class="price-row__title">Бикини</span><span class="price-row__sum">5 000 ₸</span></label>
+                        <label class="price-row" data-name="Ноги полностью" data-price="4500"><input type="checkbox"><span class="price-row__title">Ноги полностью</span><span class="price-row__sum">4 500 ₸</span></label>
+                        <label class="price-row" data-name="Ноги до колен" data-price="2500"><input type="checkbox"><span class="price-row__title">Ноги до колен</span><span class="price-row__sum">2 500 ₸</span></label>
+                        <label class="price-row" data-name="Руки полностью" data-price="3500"><input type="checkbox"><span class="price-row__title">Руки полностью</span><span class="price-row__sum">3 500 ₸</span></label>
+                        <label class="price-row" data-name="Руки до логтя" data-price="1500"><input type="checkbox"><span class="price-row__title">Руки до логтя</span><span class="price-row__sum">1 500 ₸</span></label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 / Работы -->
+        <section class="section-block" id="works">
+            <div class="container">
+                <span class="eyebrow">05 / Наши работы</span>
+                <div class="works__top">
+                    <h2 class="section-title" style="margin-bottom: 0;">Избранные кейсы</h2>
+                    <p class="works__lead">Подборка работ по текстуре, оттенкам и восстановлению с акцентом на чистый финиш.</p>
+                </div>
+
+                <div class="work-showcase" data-reveal>
+                    <div class="frame frame--tall" style="border: 0;">
+                        <img id="workImg" src="./assets/work-1.jpg" alt="Текстурная волна и плетение">
+                    </div>
+
+                    <div class="work-showcase__body" id="workBody">
+                        <div>
+                            <span class="eyebrow" id="workTag">Укладка и текстура</span>
+                            <h3 class="preview-card__title" id="workTitle" style="font-size: 24px; margin-bottom: 14px;">Мягкая волна с акцентными прядями</h3>
+                            <p class="preview-card__desc" id="workDesc">Лёгкая подвижная форма без перегруза стайлингом и сохранением естественного блеска.</p>
+                        </div>
+
+                        <div>
+                            <div class="work-meta">
+                                <div><span>Формат</span><strong id="workFormat">Укладка / стайлинг</strong></div>
+                                <div><span>Длительность</span><strong id="workTime">~90 мин</strong></div>
+                                <div><span>Состав</span><strong id="workFormula">Selective Professional</strong></div>
+                            </div>
+                            <a href="#price" class="btn btn--ghost" style="width: 100%; margin-top: 24px;">Подобрать похожую услугу</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="works__thumbs" data-reveal style="--delay: 100ms;">
+                    <button class="thumb-card is-active" type="button" data-work="0">
+                        <span class="thumb-card__img"><img src="./assets/work-1.jpg" alt="Текстурная волна"></span>
+                        <span><strong style="display:block;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">Волна и детали</strong><small style="color:var(--text-muted);font-size:11px;">Стайлинг</small></span>
+                    </button>
+                    <button class="thumb-card" type="button" data-work="1">
+                        <span class="thumb-card__img"><img src="./assets/work-2.jpg" alt="Холодный оттенок"></span>
+                        <span><strong style="display:block;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">Холодный нюанс</strong><small style="color:var(--text-muted);font-size:11px;">Колористика</small></span>
+                    </button>
+                    <button class="thumb-card" type="button" data-work="2">
+                        <span class="thumb-card__img"><img src="./assets/interior-nails.jpg" alt="Кабинет эстетики"></span>
+                        <span><strong style="display:block;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">Кабинет ухода</strong><small style="color:var(--text-muted);font-size:11px;">Интерьер</small></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 / Уход -->
+        <section class="section-block section-block--soft" id="care">
+            <div class="container care__grid">
+                <div class="frame frame--tall" data-reveal>
+                    <img src="./assets/interior-nails.jpg" alt="Зона ухода и эстетики">
+                </div>
+
+                <div class="care__cards" data-reveal style="--delay: 120ms;">
+                    <span class="eyebrow">06 / Уход и сопровождение</span>
+                    <div class="care-card">
+                        <div class="care-card__head"><span class="care-card__dot"></span>Регулярный уход</div>
+                        <p>Плановые визиты для поддержания формы, плотности полотна и чистоты оттенка между сложными процедурами.</p>
+                    </div>
+                    <div class="care-card">
+                        <div class="care-card__head"><span class="care-card__dot"></span>Разовый визит</div>
+                        <p>Точечная работа под конкретную задачу: подготовка к событию, освежение контура или консультация мастера.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 / Контакты -->
+        <section class="section-block" id="contacts">
+            <div class="container">
+                <span class="eyebrow">07 / Контакты</span>
+                <h2 class="section-title">Адрес и запись</h2>
+
+                <div class="contacts__grid" data-reveal>
+                    <div class="contacts__card">
+                        <div>
+                            <div class="contacts__item">
+                                <span class="contacts__label">Адрес</span>
+                                <div>г. Алматы, микрорайон Орбита-4, 11 (2 филиала)</div>
+                                <div class="rating-badge">★ 4.8 в 2ГИС · 127 оценок</div>
+                            </div>
+                            <div class="contacts__item">
+                                <span class="contacts__label">Телефон и WhatsApp</span>
+                                <div><a href="tel:+77075150312">+7 (707) 515-03-12</a></div>
+                            </div>
+                            <div class="contacts__item">
+                                <span class="contacts__label">График</span>
+                                <div>Ежедневно · уточняется при записи</div>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/77075150312" target="_blank" rel="noopener" class="btn btn--solid">Написать в WhatsApp</a>
+                    </div>
+
+                    <div class="map-box">
+                        <div class="map-box__frame">
+                            <iframe
+                                title="Карта района Орбита-4, 11 в Алматы"
+                                loading="lazy"
+                                src="https://yandex.ru/map-widget/v1/?ll=76.882195%2C43.201633&z=16&mode=search&text=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%20%D0%9E%D1%80%D0%B1%D0%B8%D1%82%D0%B0-4%2C%2011">
+                            </iframe>
+                        </div>
+                        <div class="map-box__footer">
+                            <a href="https://2gis.kz/almaty/search/Selective%20Professional%20%D0%9E%D1%80%D0%B1%D0%B8%D1%82%D0%B0-4%2C%2011" target="_blank" rel="noopener" class="btn btn--ghost" style="width: 100%;">Открыть в 2ГИС</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <span class="brand">Selective Professional</span>
+            <span style="font-size:12px;color:#9A9A9A;">Алматы · Орбита-4, 11</span>
+            <div class="footer__links">
+                <a href="#price">Калькулятор</a>
+                <a href="#contacts">Контакты</a>
+                <a href="https://wa.me/77075150312" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Закреплённая панель калькулятора -->
+    <aside class="calc-bar" id="calcBar" aria-live="polite">
+        <div class="calc-bar__stats">
+            <div>
+                <span class="calc-bar__label">Услуг выбрано</span>
+                <strong class="calc-bar__value" id="calcCount">0</strong>
+            </div>
+            <div>
+                <span class="calc-bar__label">Ориентировочно</span>
+                <strong class="calc-bar__value" id="calcTotal">от 0 ₸</strong>
+            </div>
+        </div>
+        <div class="calc-bar__actions">
+            <button class="btn btn--muted" id="calcClear" type="button">Сбросить</button>
+            <button class="btn btn--wa" id="calcSend" type="button">Записаться в WhatsApp</button>
+        </div>
+    </aside>
+
+    <script>
+        const WHATSAPP_PHONE = "77075150312";
+
+        // Бургер-меню
+        const burger = document.getElementById("burger");
+        const nav = document.getElementById("nav");
+        burger.addEventListener("click", () => {
+            const open = nav.classList.toggle("is-open");
+            burger.classList.toggle("is-open", open);
+            burger.setAttribute("aria-expanded", String(open));
+            document.body.classList.toggle("menu-open", open);
+        });
+        nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+            nav.classList.remove("is-open");
+            burger.classList.remove("is-open");
+            burger.setAttribute("aria-expanded", "false");
+            document.body.classList.remove("menu-open");
+        }));
+
+        // Индикатор скролла + Scroll Spy + тень шапки
+        const scrollBar = document.getElementById("scrollBar");
+        const header = document.getElementById("header");
+        const spySections = [...document.querySelectorAll("main section[id]")].filter(s => s.id !== "hero");
+        const navLinks = [...document.querySelectorAll(".nav__link")];
+
+        let ticking = false;
+        const onScroll = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+            scrollBar.style.transform = `scaleX(${ratio})`;
+            header.classList.toggle("is-scrolled", window.scrollY > 12);
+
+            let activeId = spySections[0]?.id || "";
+            const marker = window.scrollY + 150;
+            for (const sec of spySections) {
+                if (marker >= sec.offsetTop) activeId = sec.id;
+            }
+            navLinks.forEach(link => {
+                link.classList.toggle("is-active", link.getAttribute("href") === `#${activeId}`);
+            });
+            ticking = false;
+        };
+        window.addEventListener("scroll", () => {
+            if (!ticking) {
+                requestAnimationFrame(onScroll);
+                ticking = true;
+            }
+        }, { passive: true });
+        onScroll();
+
+        // Плавное появление блоков
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        document.querySelectorAll("[data-reveal]").forEach(el => revealObserver.observe(el));
+
+        // Направления
+        const directions = [
+            { img: "./assets/work-1.jpg", title: "Точные стрижки", desc: "Построение формы с учётом посадки головы и естественного падения прядей." },
+            { img: "./assets/work-2.jpg", title: "Сложное окрашивание", desc: "Плавные переходы, тонирование и работа с нюансами без потери качества полотна." },
+            { img: "./assets/facade.jpg", title: "Укладки и стайлинг", desc: "Чистая текстура и стойкость формы для съёмки, события или повседневного дня." },
+            { img: "./assets/products.jpg", title: "Восстановление ONcare", desc: "Программы защиты цвета, питания и возвращения плотности волос." },
+            { img: "./assets/interior-nails.jpg", title: "Эстетика рук и стоп", desc: "Аккуратная обработка, классические и аппаратные техники с контролем стерильности." }
+        ];
+        const dirButtons = [...document.querySelectorAll(".dir-item")];
+        const dirImg = document.getElementById("dirImg");
+        const dirBody = document.getElementById("dirBody");
+        const dirTitle = document.getElementById("dirTitle");
+        const dirDesc = document.getElementById("dirDesc");
+
+        dirButtons.forEach(btn => btn.addEventListener("click", () => {
+            const item = directions[Number(btn.dataset.dir)];
+            if (!item) return;
+            dirButtons.forEach(b => b.classList.toggle("is-active", b === btn));
+            dirBody.classList.add("is-swapping");
+            setTimeout(() => {
+                dirImg.src = item.img;
+                dirImg.alt = item.title;
+                dirTitle.textContent = item.title;
+                dirDesc.textContent = item.desc;
+                dirBody.classList.remove("is-swapping");
+            }, 160);
+        }));
+
+        // Вкладки прайса
+        const tabBtns = [...document.querySelectorAll(".tab-btn")];
+        const panels = [...document.querySelectorAll(".price-panel")];
+        tabBtns.forEach(btn => btn.addEventListener("click", () => {
+            tabBtns.forEach(b => b.classList.toggle("is-active", b === btn));
+            panels.forEach(p => p.classList.toggle("is-active", p.id === `panel-${btn.dataset.tab}`));
+        }));
+
+        // Калькулятор + WhatsApp
+        const rows = [...document.querySelectorAll(".price-row")];
+        const calcBar = document.getElementById("calcBar");
+        const calcCount = document.getElementById("calcCount");
+        const calcTotal = document.getElementById("calcTotal");
+        const calcClear = document.getElementById("calcClear");
+        const calcSend = document.getElementById("calcSend");
+
+        function getSelected() {
+            return rows
+                .filter(row => row.querySelector("input").checked)
+                .map(row => ({ name: row.dataset.name, price: Number(row.dataset.price) || 0 }));
+        }
+
+        function syncCalc() {
+            const items = getSelected();
+            const sum = items.reduce((acc, i) => acc + i.price, 0);
+            calcCount.textContent = String(items.length);
+            calcTotal.textContent = `от ${sum.toLocaleString("ru-RU")} ₸`;
+            calcBar.classList.toggle("is-visible", items.length > 0);
+        }
+
+        rows.forEach(row => row.querySelector("input").addEventListener("change", syncCalc));
+        calcClear.addEventListener("click", () => {
+            rows.forEach(row => { row.querySelector("input").checked = false; });
+            syncCalc();
+        });
+        calcSend.addEventListener("click", () => {
+            const items = getSelected();
+            const sum = items.reduce((acc, i) => acc + i.price, 0);
+            const lines = [
+                "Здравствуйте! Хочу записаться в Selective Professional (Орбита-4, 11).",
+                "Выбранные услуги:",
+                ...(items.length ? items.map(i => `— ${i.name} (от ${i.price.toLocaleString("ru-RU")} ₸)`) : ["— Консультация мастера"]),
+                `Ориентировочная сумма: от ${sum.toLocaleString("ru-RU")} ₸.`,
+                "Подскажите, пожалуйста, ближайшие свободные окошки?"
+            ];
+            const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+            window.open(url, "_blank", "noopener");
+        });
+
+        // Работы
+        const works = [
+            { img: "./assets/work-1.jpg", tag: "Укладка и текстура", title: "Мягкая волна с акцентными прядями", desc: "Лёгкая подвижная форма без перегруза стайлингом и сохранением естественного блеска.", format: "Укладка / стайлинг", time: "~90 мин", formula: "Selective Professional" },
+            { img: "./assets/work-2.jpg", tag: "Колористика", title: "Холодный нюанс и ровный блеск", desc: "Деликатное выравнивание оттенка с сохранением глубины корней и мягкого полотна.", format: "Окрашивание / тонирование", time: "~210 мин", formula: "Selective ONcare" },
+            { img: "./assets/interior-nails.jpg", tag: "Интерьер и уход", title: "Кабинет эстетики рук и стоп", desc: "Спокойная зона с выверенным освещением и подготовкой к процедурам.", format: "Эстетический кабинет", time: "По записи", formula: "Стерильный протокол" }
+        ];
+        const thumbCards = [...document.querySelectorAll(".thumb-card")];
+        const workImg = document.getElementById("workImg");
+        const workBody = document.getElementById("workBody");
+        const workTag = document.getElementById("workTag");
+        const workTitle = document.getElementById("workTitle");
+        const workDesc = document.getElementById("workDesc");
+        const workFormat = document.getElementById("workFormat");
+        const workTime = document.getElementById("workTime");
+        const workFormula = document.getElementById("workFormula");
+
+        thumbCards.forEach(card => card.addEventListener("click", () => {
+            const w = works[Number(card.dataset.work)];
+            if (!w) return;
+            thumbCards.forEach(c => c.classList.toggle("is-active", c === card));
+            workBody.style.opacity = "0.25";
+            setTimeout(() => {
+                workImg.src = w.img;
+                workImg.alt = w.title;
+                workTag.textContent = w.tag;
+                workTitle.textContent = w.title;
+                workDesc.textContent = w.desc;
+                workFormat.textContent = w.format;
+                workTime.textContent = w.time;
+                workFormula.textContent = w.formula;
+                workBody.style.opacity = "1";
+            }, 160);
+        }));
+    </script>
+</body>
+</html>
